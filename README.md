@@ -65,7 +65,7 @@ Tarayıcınızın adres çubuğuna aşağıdaki URL'yi girerek projeyi çalışt
 Yönetim paneline erişmek için:
 - **Giriş Linki:** `http://localhost/haber_sitesi/admin/login.php`
 - **Kullanıcı Adı:** `admin`
-- **Şifre:** `admin`
+- **Şifre:** `123456`
 
 ---
 
