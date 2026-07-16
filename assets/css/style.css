@@ -1,0 +1,348 @@
+:root {
+  --page-bg: #eef1f4;
+  --surface: rgba(255, 255, 255, 0.9);
+  --surface-strong: #ffffff;
+  --text: #18212f;
+  --muted: #667085;
+  --accent: #0f766e;
+  --accent-strong: #115e59;
+  --border: rgba(15, 23, 42, 0.08);
+  --shadow: 0 16px 40px rgba(15, 23, 42, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--text);
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(15, 118, 110, 0.1),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at top right,
+      rgba(17, 94, 89, 0.08),
+      transparent 24%
+    ),
+    linear-gradient(180deg, #f7f9fb 0%, var(--page-bg) 100%);
+  min-height: 100vh;
+}
+
+.navbar {
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+}
+
+.card-header,
+.card-footer {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.card-img-top {
+  transition:
+    transform 180ms ease,
+    filter 180ms ease;
+}
+
+.card:hover .card-img-top {
+  transform: scale(1.02);
+  filter: saturate(1.05);
+}
+
+.btn {
+  border-radius: 999px;
+  padding-inline: 1rem;
+}
+
+.btn-primary,
+.btn-success,
+.bg-success {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+.btn-primary:hover,
+.btn-success:hover,
+.bg-success:hover {
+  background-color: var(--accent-strong) !important;
+  border-color: var(--accent-strong) !important;
+}
+
+.table {
+  background: var(--surface-strong);
+}
+
+.table thead th {
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.alert {
+  border-radius: 14px;
+}
+
+.container.my-5,
+.container.my-4 {
+  position: relative;
+  z-index: 1;
+}
+
+.page-shell {
+  padding-block: 1.5rem 3rem;
+}
+
+.site-brand {
+  gap: 1rem;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.brand-logo {
+  max-width: min(320px, 68vw);
+  height: auto;
+}
+
+.front-hero {
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+  background: var(--surface-strong);
+}
+
+.front-hero-media {
+  height: 100%;
+  min-height: 420px;
+}
+
+.front-hero-media img,
+.news-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.front-hero-copy {
+  background: linear-gradient(
+    180deg,
+    rgba(17, 94, 89, 0.98),
+    rgba(15, 118, 110, 0.95)
+  );
+  color: #fff;
+  padding: 2rem;
+}
+
+.front-hero-placeholder,
+.news-card-placeholder,
+.front-hero-empty {
+  min-height: 420px;
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.08),
+    rgba(15, 118, 110, 0.14)
+  );
+  color: var(--muted);
+}
+
+.front-hero-empty {
+  padding: 3rem 2rem;
+}
+
+.news-card {
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.news-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+}
+
+.news-card-image {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: #e8edf2;
+  /* fallback aspect ratio using padding-top for broad browser support */
+  height: 0;
+  padding-top: calc(100% * 10 / 16);
+}
+
+.news-card-image img {
+  transition: transform 180ms ease;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Ensure absolutely positioned image fits the padding-top container */
+.news-card-image img {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Stronger containment: ensure card clips image and columns don't overlap */
+.news-card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Make selector more specific to override any other rules */
+.card .news-card-image,
+.news-card > .news-card-image,
+.news-card .news-card-image {
+  width: 100%;
+  display: block;
+}
+
+/* Ensure the absolute image fills its padding-top container */
+.news-card .news-card-image img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Force-fit for stubborn overrides */
+.news-card > .news-card-image img,
+.news-card .news-card-image > img,
+.card .news-card-image img {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  max-width: none !important;
+}
+
+.news-card:hover .news-card-image img {
+  transform: scale(1.03);
+}
+
+.side-panel {
+  position: sticky;
+  top: 1rem;
+}
+
+.side-item {
+  display: block;
+  padding: 1rem 1rem 1rem 1rem;
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border);
+  transition:
+    transform 160ms ease,
+    background 160ms ease;
+}
+
+.side-item:hover {
+  transform: translateY(-2px);
+  background: #fff;
+}
+
+.hero-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(17, 94, 89, 0.96),
+    rgba(15, 118, 110, 0.92)
+  );
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hero-panel .text-muted,
+.hero-panel p {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+.metric-card {
+  background: var(--surface-strong);
+  min-height: 132px;
+}
+
+.metric-value {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (max-width: 768px) {
+  .page-shell {
+    padding-block: 1rem 2rem;
+  }
+
+  .front-hero-media,
+  .front-hero-placeholder,
+  .front-hero-empty {
+    min-height: 280px;
+  }
+
+  .front-hero-copy {
+    padding: 1.5rem;
+  }
+
+  .side-panel {
+    position: static;
+  }
+
+  .brand-logo {
+    max-width: min(260px, 72vw);
+  }
+}
+
+/* Haber detay sayfası resim düzenlemeleri */
+.haber-hero {
+  width: 100%;
+  max-height: 480px;
+  object-fit: cover;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.haber-content img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .haber-hero {
+    max-height: 320px;
+  }
+}
+
+/* Global image fit - kutulara sığdırma */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Header logo boyut sabitleme */
+.brand-logo {
+  max-height: 80px;
+  width: auto;
+}
